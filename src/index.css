@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Theme tokens — RGB channel triplets (for Tailwind <alpha-value>)
+   ============================================================ */
+:root {
+  --c-primary: 99 102 241;
+  --c-primary-600: 79 70 229;
+  --c-primary-700: 67 56 202;
+  --c-accent: 6 182 212;
+  --c-success: 16 185 129;
+  --c-warning: 245 158 11;
+  --c-danger: 239 68 68;
+  --c-info: 59 130 246;
+  --c-purple: 168 85 247;
+  --c-pink: 236 72 153;
+}
+
+[data-theme='light'] {
+  --c-bg: 244 246 251;
+  --c-surface: 255 255 255;
+  --c-surface2: 248 250 252;
+  --c-surface3: 241 245 249;
+  --c-border: 230 233 242;
+  --c-border-strong: 213 218 232;
+  --c-text: 15 23 42;
+  --c-text-soft: 71 85 105;
+  --c-text-muted: 148 163 184;
+  --glass: 255 255 255;
+  --glass-alpha: 0.72;
+  --grad: radial-gradient(1200px 600px at 8% -10%, rgb(238 241 255) 0%, transparent 55%),
+    radial-gradient(1000px 500px at 100% 0%, rgb(231 251 255) 0%, transparent 50%);
+  --chart-grid: 238 242 247;
+}
+
+[data-theme='dark'] {
+  --c-bg: 7 10 20;
+  --c-surface: 14 18 32;
+  --c-surface2: 19 24 41;
+  --c-surface3: 26 32 54;
+  --c-border: 30 37 64;
+  --c-border-strong: 43 52 87;
+  --c-text: 238 241 251;
+  --c-text-soft: 169 178 204;
+  --c-text-muted: 107 117 148;
+  --glass: 18 22 38;
+  --glass-alpha: 0.66;
+  --grad: radial-gradient(1200px 620px at 6% -12%, rgb(23 26 58) 0%, transparent 55%),
+    radial-gradient(1000px 520px at 102% -6%, rgb(11 42 51) 0%, transparent 52%);
+  --chart-grid: 27 33 56;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-content font-sans antialiased;
+    background-image: var(--grad);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg rounded-lg;
+  }
+  ::selection {
+    background: rgb(var(--c-primary) / 0.3);
+  }
+  /* Scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-border-strong));
+    border-radius: 10px;
+    border: 3px solid rgb(var(--c-bg));
+  }
+  input,
+  select,
+  textarea {
+    @apply text-content;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgb(var(--glass) / var(--glass-alpha));
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+  }
+  .card-base {
+    @apply bg-surface border border-border rounded-xl shadow-soft;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-surface3 text-soft;
+  }
+  .input-base {
+    @apply h-10 rounded-lg border border-border bg-surface2 px-3 text-sm transition
+      focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-surface3 rounded-lg;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 animate-shimmer;
+    background: linear-gradient(90deg, transparent, rgb(var(--c-text) / 0.06), transparent);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
